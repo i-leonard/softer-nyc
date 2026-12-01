@@ -1,0 +1,81 @@
+/* Oslo theme from the DFOS release app: pink, purple, burnt orange, greys */
+:root{
+  --paper:#FBE6F2; --paper-2:#F2DAE9; --navy:#3B3049; --ink:#1F1B27; --muted:#625D6E; --soft:#7A7585;
+  --yellow:#D9541E; --orange:#D9541E; --purple:#8A55CC; --red:#D2382B; --line:#E2CCDB;
+  --sans:'Geist',Arial,sans-serif; --mono:'Geist Mono','Courier New',monospace; --slab:'Zilla Slab',Georgia,serif;
+  /* old names kept so nothing else breaks */
+  --bg:var(--paper); --text:var(--ink); --lime:var(--yellow); --lime-dim:rgba(138,85,204,.15); --lime-glow:none;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100%}
+body{overflow-x:hidden}
+.grid-bg,.scan{display:none}
+
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:14px 16px;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.12em;display:flex;align-items:center;gap:9px;text-transform:uppercase}
+.dot{width:9px;height:9px;background:var(--red);border-radius:50%}
+.step{font-family:var(--mono);font-size:12px;color:var(--muted);letter-spacing:.08em}
+
+main{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:20px 16px 70px}
+.progress{display:flex;gap:6px;margin:0 0 18px}
+.progress span{flex:1;height:4px;background:var(--paper-2);transition:.35s}
+.progress span.on{background:var(--red)}
+
+.card{display:none;background:#fff;border-radius:6px;border:1px solid var(--line);padding:26px 20px 22px;animation:in .35s ease}
+.card.show{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.eyebrow{font-family:var(--mono);font-size:11px;font-weight:500;color:var(--red);letter-spacing:.14em;text-transform:uppercase;margin:0 0 16px}
+.eyebrow .cursor{display:none}
+h1{font-family:var(--sans);font-size:28px;line-height:1.12;margin:0 0 14px;font-weight:600;letter-spacing:-.02em}
+h2{font-family:var(--sans);font-size:21px;line-height:1.25;margin:0 0 12px;font-weight:600;letter-spacing:-.01em}
+.lede{color:var(--muted);font-size:16px;line-height:1.5;margin:0 0 10px}
+.intro{list-style:none;margin:4px 0 20px;padding:0;display:grid;gap:14px}
+.intro li{font-size:17px;line-height:1.5;color:var(--ink);padding-left:14px;border-left:3px solid var(--red)}
+.note{color:var(--muted);font-size:14px;line-height:1.5;margin:0}
+
+.share{margin:22px 0 0;padding:12px 14px;background:var(--paper-2);color:var(--ink);border-left:3px solid var(--red)}
+.share b{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px;font-weight:500}
+.share span{font-size:15px;line-height:1.4}
+
+.qblock+.qblock{margin-top:26px;padding-top:24px;border-top:2px solid var(--navy)}
+.qlabel{font-size:17px;font-weight:600;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:var(--sans);font-size:14px;color:var(--ink);background:var(--paper-2);border:1.5px solid #A99CB0;
+  padding:9px 13px;border-radius:999px;cursor:pointer;transition:.15s}
+.chips button:active{transform:scale(.97)}
+.other{margin-top:10px}
+.qlabel .hint{display:block;margin-top:3px;font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nudge{display:block;margin:-2px 0 10px;font-size:13px;line-height:1.45;font-style:italic;color:var(--muted)}
+.guide-note{display:block;margin-top:6px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.chips button.on{background:var(--purple);border-color:var(--purple);color:#fff}
+
+.field{display:block;margin:22px 0 0}
+.field>span{display:block;font-size:15px;color:var(--ink);margin-bottom:9px;line-height:1.4;font-weight:600}
+.field>span.mono{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:500}
+input[type=text],input[type=email],textarea{width:100%;background:var(--paper-2);border:1px solid var(--line);color:var(--ink);
+  border-radius:6px;padding:13px;font:16px var(--sans);outline:none;resize:vertical;transition:.15s}
+input::placeholder,textarea::placeholder{color:#9A9DAA}
+input:focus,textarea:focus{border-color:var(--navy);box-shadow:0 0 0 3px var(--lime-dim)}
+
+.btn{display:block;width:100%;text-align:center;text-decoration:none;margin-top:24px;font-family:var(--mono);font-weight:500;font-size:14px;
+  letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:#fff;border:0;border-radius:6px;padding:16px;cursor:pointer;transition:.15s}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);background:var(--paper-2)}
+.btn[disabled]{opacity:.5}
+.nav{display:flex;gap:10px}.nav .btn.ghost{width:60px;flex:none}.nav .btn{flex:1}
+
+.checks{display:grid;gap:10px;margin:18px 0 4px}
+.check{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);background:#fff;border-radius:6px;padding:14px;cursor:pointer;font-size:15px;line-height:1.35;transition:.15s}
+.check input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;border:1.5px solid var(--muted);margin:0;display:grid;place-items:center}
+.check input:checked{background:var(--navy);border-color:var(--navy)}
+.check input:checked::after{content:'';width:9px;height:5px;border:2px solid var(--yellow);border-top:0;border-right:0;transform:rotate(-45deg) translateY(-1px)}
+.check.on{border-color:var(--navy);background:var(--lime-dim)}
+.reveal{display:none}.reveal.on{display:block;animation:in .3s ease}
+.err{color:#CD2D0C;font-size:13px;min-height:1em;margin:12px 0 0;font-family:var(--mono)}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(90px);background:var(--orange);color:#fff;
+  font-family:var(--mono);font-size:12px;letter-spacing:.1em;padding:10px 16px;transition:.3s;z-index:30}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.foot{font-family:var(--mono);font-size:10px;color:var(--soft);text-align:center;margin-top:26px;letter-spacing:.14em;text-transform:uppercase}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOFTER NYC × DFOS · Live</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  body{height:100vh;overflow:hidden;background:#3B3049;color:#fff}
+  .wrap{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column;padding:32px 40px 26px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1px solid rgba(243,243,245,.2);padding-bottom:18px;margin-bottom:24px}
+  .head h1{font-family:var(--sans);font-weight:600;letter-spacing:-.02em;font-size:46px;margin:0;color:var(--paper)}
+  .head .meta{font-family:var(--mono);color:var(--yellow);font-size:15px;letter-spacing:.12em;text-align:right}
+  .cols{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;min-height:0}
+  .col{display:flex;flex-direction:column;min-height:0;background:rgba(251,230,242,.07);border-top:4px solid var(--purple);padding:20px}
+  .col h2{font-family:var(--mono);font-size:16px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow);margin:0 0 6px}
+  .col .count{font-size:15px;color:rgba(243,243,245,.7);margin-bottom:16px}
+  .bars{display:grid;gap:8px;margin-bottom:18px}
+  .bar{display:grid;grid-template-columns:1fr 36px;gap:8px;align-items:center;font-size:15px}
+  .bar .track{position:relative;height:30px;background:rgba(243,243,245,.08);overflow:hidden}
+  .bar .fill{position:absolute;inset:0 auto 0 0;background:var(--orange);transition:width .6s}
+  .bar .lbl{position:relative;padding:0 10px;line-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--paper);mix-blend-mode:difference}
+  .bar .n{font-family:var(--mono);color:var(--yellow);text-align:right}
+  .answers{flex:1;overflow:hidden;position:relative;mask-image:linear-gradient(#000 85%,transparent)}
+  .answers .track{display:grid;gap:10px}
+  .ans{background:#fff;border-radius:6px;color:var(--ink);padding:14px 16px;font-size:19px;line-height:1.4;animation:in .5s ease}
+  .empty{color:rgba(243,243,245,.6);font-family:var(--mono);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <h1>Collaborative creative futures</h1>
+    <div class="meta"><span class="dot" style="display:inline-block;margin-right:8px"></span>LIVE · <span id="total">0</span> ANSWERS</div>
+  </div>
+  <div class="cols" id="cols"></div>
+</div>
+<script src="config.js"></script>
+<script src="questions.js"></script>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const DEMO = new URLSearchParams(location.search).has("demo") || !window.ENDPOINT;
+function demoData(){
+  const t = {before:["Usually through a group chat that turns into a project. We announce on social once there's something to show.","A friend introduces us at an opening, then it lives in DMs for months."],
+    during:["A shared folder plus a chat. It falls apart when nobody owns the schedule.","Weekly calls work. Money conversations always come too late."],
+    after:["The archive is my hard drive, honestly.","We post once and move on. I wish there was a place it all lived."]};
+  const out=[]; CARDS.forEach(c=>{ for(let i=0;i<6;i++) out.push({card:c.key,
+    choice1:c.choices[0].options.filter(()=>Math.random()>.55).join("; "),
+    choice2:c.choices[1]?c.choices[1].options.filter(()=>Math.random()>.6).join("; "):"",
+    text:i<2?t[c.key][i]:""}); }); return out;
+}
+async function load(){
+  let rows=[];
+  if(DEMO){ rows = window._demo || (window._demo = demoData()); }
+  else { try{ const r = await fetch(window.ENDPOINT+"?t="+Date.now()); const j = await r.json(); rows = j.shares||[]; }catch(e){ return; } }
+  document.getElementById("total").textContent = rows.filter(r=>r.text).length;
+  document.getElementById("cols").innerHTML = CARDS.map(c=>{
+    const mine = rows.filter(r=>r.card===c.key);
+    const tally = {}; c.choices[0].options.forEach(o=>tally[o]=0);
+    mine.forEach(r=>String(r.choice1||"").split("; ").filter(Boolean).forEach(o=>tally[o]=(tally[o]||0)+1));
+    const top = Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,4);
+    const max = Math.max(1,...top.map(t=>t[1]));
+    const answers = mine.filter(r=>r.text).slice().reverse();
+    return `<section class="col"><h2>${esc(c.label)}</h2><div class="count">${esc(c.choices[0].q)}</div>
+      <div class="bars">${top.map(([k,v])=>`<div class="bar"><div class="track"><div class="fill" style="width:${v/max*100}%"></div><div class="lbl">${esc(k)}</div></div><div class="n">${v}</div></div>`).join("")}</div>
+      <div class="answers"><div class="track">${answers.length?answers.map(a=>`<div class="ans">${esc(a.text)}</div>`).join(""):'<p class="empty">Waiting for answers</p>'}</div></div></section>`;
+  }).join("");
+}
+load(); setInterval(load, 8000);
+</script>
+</body>
+</html>
