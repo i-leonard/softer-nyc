@@ -1,2 +1,2 @@
-// Google Apps Script web app URL. Responses go to the SOFTER NYC Google Sheet.
-window.ENDPOINT = "https://script.google.com/macros/s/AKfycbyNnc-tQ0m11UBd8Yzu3jY1O-XTm8C8EwkSCQpnd94gB9jjSEe6LZnUi-nEAkfScQep/exec";
+// Google Apps Script web app URL. Responses go to Lena's SOFTER NYC Google Sheet (lena@dfos.com).
+window.ENDPOINT = "https://script.google.com/a/macros/dfos.com/s/AKfycby0qkg3TXkR7pQnIYz3SeeChD438KvWAU-GVVGQAzMz02TLiIXauCYtBMNdVqXEPEBF_A/exec";
